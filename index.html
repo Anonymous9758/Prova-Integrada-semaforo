@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semáforo Interativo</title>
+  <style>
+    body {
+      background-color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    /* Estrutura do semáforo */
+    .semaforo {
+      width: 100px;
+      background-color: #333;
+      padding: 15px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      align-items: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    /* Estilo base das luzes */
+    .luz {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #111;
+      opacity: 0.3;
+      transition: opacity 0.3s, box-shadow 0.3s;
+    }
+
+    /* Cores quando ativas */
+    .luz.vermelho {
+      background-color: #ff3333;
+    }
+
+    .luz.laranja {
+      background-color: #ffaa00;
+    }
+
+    .luz.verde {
+      background-color: #33ff33;
+    }
+
+    /* Estado aceso */
+    .luz.ativo {
+      opacity: 1;
+      box-shadow: 0 0 20px currentColor;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="semaforo">
+    <div id="vermelho" class="luz vermelho"></div>
+    <div id="laranja" class="luz laranja"></div>
+    <div id="verde" class="luz verde"></div>
+  </div>
+
+  <script>
+    const luzVermelho = document.getElementById('vermelho');
+    const luzLaranja = document.getElementById('laranja');
+    const luzVerde = document.getElementById('verde');
+
+    // Função auxilar para criar uma pausa baseada em tempo (ms)
+    const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    // Função para desligar todas as luzes
+    function desligarLuzes() {
+      luzVermelho.classList.remove('ativo');
+      luzLaranja.classList.remove('ativo');
+      luzVerde.classList.remove('ativo');
+    }
+
+    // Ciclo principal de funcionamento
+    async function iniciarSemaforo() {
+      while (true) {
+        // 1. Verde (6 segundos)
+        desligarLuzes();
+        luzVerde.classList.add('ativo');
+        await esperar(6000);
+
+        // 2. Laranja (3 segundos)
+        desligarLuzes();
+        luzLaranja.classList.add('ativo');
+        await esperar(3000);
+
+        // 3. Vermelho (6 segundos)
+        desligarLuzes();
+        luzVermelho.classList.add('ativo');
+        await esperar(6000);
+      }
+    }
+
+    // Inicia a execução do semáforo
+    iniciarSemaforo();
+  </script>
+
+</body>
+</html>
